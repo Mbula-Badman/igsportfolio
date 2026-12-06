@@ -61,6 +61,23 @@ async function loadPreview() {
       },
     );
     preview.innerHTML = result.value || "<p>This document has no previewable text.</p>";
+    if (fileName.toLowerCase().includes("marking scheme")) {
+      preview.querySelectorAll("table").forEach((table) => {
+        const rows = Array.from(table.rows);
+        const headers = rows[0]
+          ? Array.from(rows[0].cells, (cell) => cell.textContent.trim().replace(/\s+/g, " "))
+          : [];
+
+        table.classList.add("mobile-card-table");
+        rows[0]?.classList.add("table-heading-row");
+        rows.slice(1).forEach((row) => {
+          row.classList.add("table-card-row");
+          Array.from(row.cells).forEach((cell, index) => {
+            cell.dataset.label = headers[index] || `Column ${index + 1}`;
+          });
+        });
+      });
+    }
     status.textContent = "Preview ready. The original file is available above if needed.";
   } catch (error) {
     status.textContent = `Preview unavailable: ${error.message}`;
