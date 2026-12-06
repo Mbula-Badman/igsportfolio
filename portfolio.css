@@ -42,6 +42,8 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -.045em; }
 .primary-nav .nav-cta { padding: 9px 12px; border: 1px solid rgba(7,138,69,.4); color: var(--green); }
 .nav-cta span { padding-left: 6px; color: var(--lime); }
 .menu-toggle { display: none; }
+.back-link { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border: 1px solid rgba(7,138,69,.4); color: var(--green); font-size: 22px; line-height: 1; text-decoration: none; transition: background .2s, color .2s; }
+.back-link:hover, .back-link:focus-visible { background: var(--green); color: var(--white); }
 
 .hero { position: relative; overflow: hidden; padding: 38px 0 30px; background: var(--paper); color: var(--ink); isolation: isolate; }
 .hero-pattern { position: absolute; z-index: -1; inset: 0 0 0 42%; opacity: .18; background-image: linear-gradient(30deg, transparent 48%, rgba(7,138,69,.14) 49%, rgba(7,138,69,.14) 50%, transparent 51%), linear-gradient(150deg, transparent 48%, rgba(7,138,69,.12) 49%, rgba(7,138,69,.12) 50%, transparent 51%); background-size: 78px 134px; mask-image: linear-gradient(90deg, transparent, #000 65%); }

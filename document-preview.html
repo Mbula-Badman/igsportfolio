@@ -24,6 +24,21 @@
       .preview-document table { max-width: 100%; border-collapse: collapse; }
       .preview-document td, .preview-document th { padding: 6px; border: 1px solid var(--line); }
       .preview-document a { color: var(--green); }
+      @media (max-width: 700px) {
+        .nav-wrap { gap: 10px; }
+        .nav-wrap > .nav-cta { padding: 8px; font-size: 9px; white-space: nowrap; }
+        .preview-main { padding: 24px 0 42px; }
+        .preview-heading { margin-bottom: 18px; }
+        .preview-heading h1 { font-size: clamp(24px, 7vw, 36px); }
+        .preview-heading > p:last-child { font-size: 12px; }
+        .preview-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 16px 0; }
+        .preview-actions .button { width: 100%; min-height: 44px; }
+        .preview-document { padding: 16px; }
+        .preview-document p, .preview-document li { font-size: 14px; line-height: 1.65; }
+        .preview-document table { display: block; width: 100%; overflow-x: auto; }
+        .preview-document td, .preview-document th { overflow-wrap: anywhere; }
+        .preview-document img { max-width: 100% !important; height: auto !important; }
+      }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js" integrity="sha384-F9c4WGfCRfzaY1ngABA8Z7qHFDuWabKbcwCb2Tk3Qf4njoUVhOChtw0UrXJmSp1y" crossorigin="anonymous" defer></script>
     <script src="document-preview.js" defer></script>
@@ -32,6 +47,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container nav-wrap">
+        <a class="back-link" href="index.html#deliverables" aria-label="Go back" title="Go back"><span aria-hidden="true">←</span></a>
         <a class="brand" href="index.html" aria-label="Mwendwa Mbula capstone portfolio home">
           <span class="brand-mark" aria-hidden="true">MM</span>
           <span class="brand-name">MWENDWA MBULA<small>CAPSTONE PORTFOLIO</small></span>

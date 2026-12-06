@@ -2,7 +2,22 @@ const title = document.querySelector("#document-title");
 const status = document.querySelector("#preview-status");
 const preview = document.querySelector("#preview-document");
 const download = document.querySelector("#download-original");
+const backLink = document.querySelector(".back-link");
 const file = new URLSearchParams(window.location.search).get("file");
+
+if (backLink) {
+  const referrer = document.referrer;
+  if (referrer && new URL(referrer).origin === window.location.origin) {
+    backLink.href = referrer;
+  }
+
+  backLink.addEventListener("click", (event) => {
+    if (window.history.length > 1 && referrer && new URL(referrer).origin === window.location.origin) {
+      event.preventDefault();
+      window.history.back();
+    }
+  });
+}
 
 async function loadPreview() {
   try {
