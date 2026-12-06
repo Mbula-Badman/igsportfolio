@@ -1,0 +1,58 @@
+const title = document.querySelector("#document-title");
+const status = document.querySelector("#preview-status");
+const preview = document.querySelector("#preview-document");
+const download = document.querySelector("#download-original");
+const file = new URLSearchParams(window.location.search).get("file");
+
+async function loadPreview() {
+  try {
+    if (!file) {
+      throw new Error("No document was selected.");
+    }
+
+    const base = new URL(".", window.location.href);
+    const documentUrl = new URL(file, base);
+    if (
+      documentUrl.origin !== window.location.origin ||
+      !documentUrl.pathname.startsWith(base.pathname) ||
+      !documentUrl.pathname.toLowerCase().endsWith(".docx")
+    ) {
+      throw new Error("This document link is not valid.");
+    }
+
+    const fileName = decodeURIComponent(documentUrl.pathname.split("/").pop());
+    document.title = `${fileName} | Document Preview`;
+    title.textContent = fileName;
+    download.href = documentUrl.href;
+    download.download = fileName;
+    download.hidden = false;
+
+    if (!window.mammoth) {
+      throw new Error("The preview renderer could not be loaded.");
+    }
+
+    status.textContent = "Loading document preview…";
+    const response = await fetch(documentUrl.href);
+    if (!response.ok) {
+      throw new Error(`The document could not be loaded (HTTP ${response.status}).`);
+    }
+
+    const result = await window.mammoth.convertToHtml(
+      { arrayBuffer: await response.arrayBuffer() },
+      {
+        convertImage: window.mammoth.images.imgElement(async (image) => ({
+          src: `data:${image.contentType};base64,${await image.read("base64")}`,
+        })),
+      },
+    );
+    preview.innerHTML = result.value || "<p>This document has no previewable text.</p>";
+    status.textContent = "Preview ready. The original file is available above if needed.";
+  } catch (error) {
+    status.textContent = `Preview unavailable: ${error.message}`;
+    preview.textContent = "You can still use the download button if the original file is available.";
+  } finally {
+    preview.setAttribute("aria-busy", "false");
+  }
+}
+
+loadPreview();

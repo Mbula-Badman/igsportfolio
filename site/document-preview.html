@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffda3b">
+    <meta name="description" content="Preview a capstone project document in your browser.">
+    <title>Document Preview | Capstone Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="portfolio.css">
+    <style>
+      .preview-main { padding: 38px 0 70px; }
+      .preview-heading { max-width: 760px; margin-bottom: 24px; }
+      .preview-heading h1 { margin-bottom: 12px; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; overflow-wrap: anywhere; }
+      .preview-heading > p:last-child { color: var(--muted); font-size: 13px; }
+      .preview-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+      .preview-status { color: var(--muted); font-size: 12px; }
+      .preview-document { min-height: 240px; padding: clamp(20px, 5vw, 56px); border: 1px solid var(--line); background: #fff; box-shadow: 0 12px 35px rgba(31,50,37,.08); overflow-wrap: anywhere; }
+      .preview-document h1, .preview-document h2, .preview-document h3 { margin: 1.3em 0 .55em; line-height: 1.25; }
+      .preview-document p, .preview-document li { color: #303b40; font: 15px/1.75 var(--sans); }
+      .preview-document img { max-width: 100%; height: auto; }
+      .preview-document table { max-width: 100%; border-collapse: collapse; }
+      .preview-document td, .preview-document th { padding: 6px; border: 1px solid var(--line); }
+      .preview-document a { color: var(--green); }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js" integrity="sha384-F9c4WGfCRfzaY1ngABA8Z7qHFDuWabKbcwCb2Tk3Qf4njoUVhOChtw0UrXJmSp1y" crossorigin="anonymous" defer></script>
+    <script src="document-preview.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html" aria-label="Mwendwa Mbula capstone portfolio home">
+          <span class="brand-mark" aria-hidden="true">MM</span>
+          <span class="brand-name">MWENDWA MBULA<small>CAPSTONE PORTFOLIO</small></span>
+        </a>
+        <a class="nav-cta" href="index.html#deliverables">All deliverables</a>
+      </div>
+    </header>
+    <main class="container preview-main" id="main">
+      <div class="preview-heading">
+        <p class="section-kicker">DOCUMENT PREVIEW</p>
+        <h1 id="document-title">Loading document…</h1>
+        <p>Preview this document here. Download the original only if you need a copy.</p>
+      </div>
+      <div class="preview-actions">
+        <a class="button button-lime" id="download-original" href="index.html#deliverables" hidden>Download original DOCX</a>
+        <a class="button button-dark" href="index.html#deliverables">Back to deliverables</a>
+      </div>
+      <p class="preview-status" id="preview-status" role="status" aria-live="polite">Preparing preview…</p>
+      <article class="preview-document" id="preview-document" aria-busy="true"></article>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">MM</span><span class="brand-name">MWENDWA MBULA<small>IGS 4202 · CAPSTONE PROJECT 2</small></span></a>
+        <p>Dedan Kimathi University of Technology <span>·</span> <span id="current-year"></span></p>
+      </div>
+    </footer>
+  </body>
+</html>
